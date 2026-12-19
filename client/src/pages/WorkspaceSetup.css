@@ -1,0 +1,394 @@
+
+/* =========================================
+   CODE GENIE - WORKSPACE SETUP
+   LIGHT + DARK THEME
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+/* Main Page */
+
+.workspace-page {
+  min-height: 100vh;
+  background: var(--bg-secondary);
+  color: var(--text);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+  font-family: var(--font-ui);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.workspace-container {
+  width: 100%;
+  max-width: 1050px;
+  text-align: center;
+}
+
+/* Heading */
+
+.workspace-heading {
+  margin-bottom: 40px;
+}
+
+.workspace-heading h1 {
+  font-size: 34px;
+  color: var(--text);
+  margin-bottom: 12px;
+}
+
+.workspace-heading p {
+  color: var(--text-secondary);
+  font-size: 16px;
+}
+
+/* Workspace Options */
+
+.workspace-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  margin-bottom: 30px;
+}
+
+.workspace-card {
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  background: var(--surface-solid);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 32px 22px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  text-align: left;
+}
+
+.workspace-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-4px);
+}
+
+.workspace-card.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.workspace-icon {
+  width: 55px;
+  height: 55px;
+  background: var(--bg-secondary);
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 27px;
+  margin-bottom: 22px;
+}
+
+.workspace-card h3 {
+  font-size: 19px;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+
+.workspace-card p {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+/* Workspace Form */
+
+.workspace-form {
+  max-width: 600px;
+  margin: 0 auto 25px;
+  background: var(--surface-solid);
+  padding: 28px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  text-align: left;
+  transition: 0.3s ease;
+}
+
+.workspace-form h2 {
+  font-size: 21px;
+  color: var(--text);
+  margin-bottom: 22px;
+}
+
+.workspace-form p {
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.workspace-form label {
+  display: block;
+  margin: 17px 0 8px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.workspace-form input,
+.workspace-form select,
+.workspace-form textarea {
+  width: 100%;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  outline: none;
+  font-size: 14px;
+  font-family: inherit;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.3s ease;
+}
+
+.workspace-form input::placeholder,
+.workspace-form textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.workspace-form input:focus,
+.workspace-form select:focus,
+.workspace-form textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.workspace-form textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+/* Continue Button */
+
+.workspace-continue {
+  background: var(--primary);
+  color: #ffffff;
+  border: none;
+  padding: 14px 45px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.workspace-continue:hover:not(:disabled) {
+  background: var(--button-hover);
+  transform: translateY(-2px);
+}
+
+.workspace-continue:disabled {
+  background: var(--border-strong);
+  color: #ffffff;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   DARK THEME
+========================================= */
+
+.app.theme-dark .workspace-page {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app.theme-dark .workspace-heading h1 {
+  color: var(--text);
+}
+
+.app.theme-dark .workspace-heading p {
+  color: var(--text-secondary);
+}
+
+.app.theme-dark .workspace-card {
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  background: var(--surface-solid);
+  border-color: var(--border);
+}
+
+.app.theme-dark .workspace-card:hover {
+  border-color: var(--primary);
+}
+
+.app.theme-dark .workspace-card.selected {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+}
+
+.app.theme-dark .workspace-icon {
+  background: var(--primary-soft);
+}
+
+.app.theme-dark .workspace-card h3 {
+  color: var(--text);
+}
+
+.app.theme-dark .workspace-card p {
+  color: var(--text-secondary);
+}
+
+.app.theme-dark .workspace-form {
+  background: var(--surface-solid);
+  border-color: var(--border);
+}
+
+.app.theme-dark .workspace-form h2 {
+  color: var(--text);
+}
+
+.app.theme-dark .workspace-form p {
+  color: var(--text-secondary);
+}
+
+.app.theme-dark .workspace-form label {
+  color: var(--text);
+}
+
+.app.theme-dark .workspace-form input,
+.app.theme-dark .workspace-form select,
+.app.theme-dark .workspace-form textarea {
+  background: var(--bg-secondary);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.app.theme-dark .workspace-form input::placeholder,
+.app.theme-dark .workspace-form textarea::placeholder {
+  color: var(--text-muted);
+}
+
+.app.theme-dark .workspace-form select option {
+  background: var(--bg-secondary);
+  color: var(--text);
+}
+
+.app.theme-dark .workspace-form input:focus,
+.app.theme-dark .workspace-form select:focus,
+.app.theme-dark .workspace-form textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+.app.theme-dark .workspace-continue {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.app.theme-dark .workspace-continue:hover:not(:disabled) {
+  background: var(--button-hover);
+}
+
+.app.theme-dark .workspace-continue:disabled {
+  background: var(--surface-hover);
+  color: var(--text-muted);
+}
+
+/* =========================================
+   LIGHT THEME
+========================================= */
+
+.app.theme-light .workspace-page {
+  background: var(--bg-secondary);
+  color: var(--text);
+}
+
+.app.theme-light .workspace-card,
+.app.theme-light .workspace-form {
+  background: var(--surface-solid);
+}
+
+.app.theme-light .workspace-card.selected {
+  background: var(--primary-soft);
+}
+
+.app.theme-light .workspace-continue {
+  background: var(--primary);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 768px) {
+  .workspace-options {
+    grid-template-columns: 1fr;
+  }
+
+  .workspace-heading h1 {
+    font-size: 27px;
+  }
+
+  .workspace-card {
+    padding: 24px;
+  }
+
+  .workspace-form {
+    padding: 22px;
+  }
+
+  .workspace-page {
+    padding: 30px 16px;
+  }
+}
+
+/* Smooth transitions */
+
+.workspace-page,
+.workspace-card,
+.workspace-form,
+.workspace-icon,
+.workspace-form input,
+.workspace-form select,
+.workspace-form textarea,
+.workspace-continue {
+  transition:
+    background 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.app .workspace-card, .app .workspace-form { border-radius: 8px; }
+
+.workspace-page {
+  font-family: var(--font-ui);
+}
+
+.workspace-heading h1 {
+  font-family: var(--font-heading);
+  font-size: clamp(27px, 3vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+.workspace-card h3 {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.workspace-card p {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Professional workspace icons */
+
+.workspace-icon svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+  vertical-align: middle;
+  color: inherit;
+}

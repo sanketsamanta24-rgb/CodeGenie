@@ -1,0 +1,128 @@
+/* =========================================
+   CODE GENIE GLOBAL ANIMATION SYSTEM
+========================================= */
+
+:root {
+  --motion-fast: 150ms;
+  --motion-normal: 250ms;
+  --motion-slow: 500ms;
+
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Fade in */
+
+@keyframes cgFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Slide upward */
+
+@keyframes cgSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Right to left */
+
+@keyframes cgSlideLeft {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Left to right */
+
+@keyframes cgSlideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Subtle scale */
+
+@keyframes cgScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Loading spinner */
+
+@keyframes cgSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reusable animation classes */
+
+.cg-fade-in {
+  animation: cgFadeIn var(--motion-normal)
+    var(--motion-ease) both;
+}
+
+.cg-slide-up {
+  animation: cgSlideUp var(--motion-slow)
+    var(--motion-ease) both;
+}
+
+.cg-slide-left {
+  animation: cgSlideLeft var(--motion-slow)
+    var(--motion-ease) both;
+}
+
+.cg-slide-right {
+  animation: cgSlideRight var(--motion-slow)
+    var(--motion-ease) both;
+}
+
+.cg-scale-in {
+  animation: cgScaleIn var(--motion-normal)
+    var(--motion-ease) both;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .cg-fade-in,
+  .cg-slide-up,
+  .cg-slide-left,
+  .cg-slide-right,
+  .cg-scale-in {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}

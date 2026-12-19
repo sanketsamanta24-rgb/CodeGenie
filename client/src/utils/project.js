@@ -1,0 +1,11 @@
+export const languages=['JavaScript','React JSX','Python','Java','C','C++','HTML','CSS','JSON','Text'];
+const types={js:['JavaScript','JS','js-icon'],mjs:['JavaScript','JS','js-icon'],jsx:['React JSX','⚛','jsx-icon'],py:['Python','Py','py-icon'],java:['Java','Ja','java-icon'],c:['C','C','c-icon'],h:['C','H','c-icon'],cpp:['C++','C++','cpp-icon'],cc:['C++','C++','cpp-icon'],hpp:['C++','H++','cpp-icon'],html:['HTML','5','html-icon'],css:['CSS','#','css-icon'],json:['JSON','{}','json-icon'],md:['Text','M','text-icon'],txt:['Text','≡','text-icon'],png:['Image','PNG','image-icon'],jpg:['Image','JPG','image-icon'],jpeg:['Image','JPEG','image-icon'],gif:['Image','GIF','image-icon'],svg:['Image','SVG','image-icon'],webp:['Image','WEBP','image-icon'],ico:['Image','ICO','image-icon']};
+export const fileType=name=>types[name?.split('.').pop()?.toLowerCase()]||['Text','≡','text-icon'];
+export const defaultName={'JavaScript':'src/App.js','React JSX':'src/App.jsx',Python:'main.py',Java:'Main.java',C:'main.c','C++':'main.cpp',HTML:'index.html',CSS:'src/style.css',JSON:'data.json',Text:'notes.txt'};
+export const initialProject={files:{'src/App.jsx':'','src/style.css':'','index.html':''},active:'src/App.jsx',tabs:['src/App.jsx'],overrides:{},folders:[],autoSave:true,commits:[],pulls:[],comments:[],reviews:[],team:[]};
+export const validPath=p=>typeof p==='string'&&p.length<180&&/^[\w.-]+(?:\/[\w.-]+)*$/.test(p)&&p.split('/').every(x=>!['.','..','__proto__','constructor','prototype'].includes(x));
+export const basename=p=>p?.split('/').pop()||'';
+export const readProject=key=>{try{const v=JSON.parse(localStorage.getItem(key));if(v?.files&&Object.values(v.files).every(x=>typeof x==='string'))return {...initialProject,...v,tabs:(v.tabs||[]).filter(p=>p in v.files),active:v.active===''||v.active in v.files?v.active:Object.keys(v.files)[0]||''};}catch{}return structuredClone(initialProject);};
+export function download(name,text,type='text/plain'){const url=URL.createObjectURL(text instanceof Blob?text:new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+
+export function groupFiles(files){const groups=Object.create(null);for(const f of files){const dir=f.includes('/')?f.slice(0,f.lastIndexOf('/')):'';(groups[dir]||=[]).push(f);}return groups;}

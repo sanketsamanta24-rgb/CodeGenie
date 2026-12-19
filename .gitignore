@@ -1,0 +1,43 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+server/data/
+*.log
+.DS_Store
+
+
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Build files
+dist/
+build/
+client/dist/
+
+# Server data
+server/data/
+
+# Logs
+*.log
+
+# Operating system
+.DS_Store
+Thumbs.db
+
+# Deployment
+.vercel/
+
+# Local installer and backups
+CodeGenie-Final*.cjs
+CodeGenie-Final*.txt
+CodeGenie-backup*/
+*.zip

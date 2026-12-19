@@ -1,0 +1,1590 @@
+
+/* ==========================================
+   CODE GENIE - CODE LAB
+   COMPLETE UPDATED CSS
+
+   Uses the theme variables from App.css
+   Dark: Graphite + Blue
+   Light: White + Blue
+========================================== */
+
+.code-lab,
+.code-lab * {
+  box-sizing: border-box;
+}
+
+/* ==========================================
+   THEME VARIABLES
+========================================== */
+
+/* Base theme tokens (overridden by the selected app theme) */
+
+.code-lab {
+  --lab-bg: #11162A;
+  --lab-editor: #10172C;
+  --lab-panel: #202943;
+  --lab-panel-alt: #171D35;
+  --lab-hover: #2B3554;
+
+  --lab-text: #F3F5FF;
+  --lab-secondary: #C1C9E1;
+  --lab-muted: #929DBA;
+
+  --lab-primary: #A46ACB;
+  --lab-primary-hover: #B77DE0;
+  --lab-primary-soft: rgba(164, 106, 203, 0.19);
+
+  --lab-accent: #71D0E2;
+  --lab-accent-soft: rgba(113, 208, 226, 0.15);
+
+  --lab-border: rgba(153, 167, 208, 0.19);
+  --lab-success: #76D7B4;
+  --lab-success-bg: rgba(68, 174, 137, 0.17);
+  --lab-warning: #F0B6D5;
+
+  width: 100%;
+  height: 100vh;
+  min-height: 600px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  background: var(--lab-bg);
+  color: var(--lab-text);
+
+  font-family: var(--font-ui);
+}
+
+/* Inherit colours from the main website */
+
+.app.theme-dark .code-lab {
+  --lab-bg: var(--bg);
+  --lab-editor: var(--code-bg);
+  --lab-panel: var(--surface-solid);
+  --lab-panel-alt: var(--bg-secondary);
+  --lab-hover: var(--surface-hover);
+
+  --lab-text: var(--text);
+  --lab-secondary: var(--text-secondary);
+  --lab-muted: var(--text-muted);
+
+  --lab-primary: var(--primary);
+  --lab-primary-hover: var(--primary-hover);
+  --lab-primary-soft: var(--primary-soft);
+
+  --lab-accent: var(--accent);
+  --lab-accent-soft: var(--accent-soft);
+
+  --lab-border: var(--border);
+  --lab-success: var(--success);
+  --lab-success-bg: var(--success-bg);
+  --lab-warning: var(--warning);
+}
+
+/* Light Theme */
+
+.app.theme-light .code-lab {
+  --lab-bg: var(--bg);
+  --lab-editor: var(--bg);
+  --lab-panel: var(--surface-solid);
+  --lab-panel-alt: var(--bg-secondary);
+  --lab-hover: var(--surface-hover);
+
+  --lab-text: var(--text);
+  --lab-secondary: var(--text-secondary);
+  --lab-muted: var(--text-muted);
+
+  --lab-primary: var(--primary);
+  --lab-primary-hover: var(--primary-hover);
+  --lab-primary-soft: var(--primary-soft);
+
+  --lab-accent: var(--accent);
+  --lab-accent-soft: var(--accent-soft);
+
+  --lab-border: var(--border);
+  --lab-success: var(--success);
+  --lab-success-bg: var(--success-bg);
+  --lab-warning: var(--warning);
+}
+
+/* ==========================================
+   TOP BAR
+========================================== */
+
+.code-lab .vs-topbar {
+  height: 48px;
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 16px;
+
+  background: var(--lab-panel);
+  border-bottom: 1px solid var(--lab-border);
+}
+
+.code-lab .vs-brand,
+.code-lab .vs-top-title,
+.code-lab .vs-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.code-lab .vs-brand {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--lab-text);
+}
+
+.code-lab .vs-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+.code-lab .vs-top-title {
+  font-size: 12px;
+  color: var(--lab-secondary);
+}
+
+.code-lab .top-separator {
+  color: var(--lab-muted);
+}
+
+.code-lab .top-file {
+  color: var(--lab-text);
+}
+
+.code-lab .vs-top-actions {
+  gap: 15px;
+}
+
+.code-lab .guest-status {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  font-size: 11px;
+  color: var(--lab-secondary);
+}
+
+.code-lab .status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+
+  background: #E5B84D;
+}
+
+.code-lab .top-login {
+  padding: 7px 13px;
+
+  border: 1px solid var(--lab-primary);
+  border-radius: 5px;
+
+  background: var(--button-bg);
+  color: #FFFFFF;
+
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.code-lab .top-login:hover {
+  background: var(--button-hover);
+  border-color: var(--lab-primary-hover);
+}
+
+/* ==========================================
+   MAIN WORKSPACE
+========================================== */
+
+.code-lab .vs-workspace {
+  flex: 1;
+  min-height: 0;
+
+  display: flex;
+  overflow: hidden;
+}
+
+/* ==========================================
+   ACTIVITY BAR
+========================================== */
+
+.code-lab .activity-bar {
+  width: 48px;
+  min-width: 48px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding-top: 10px;
+
+  background: var(--lab-panel);
+  border-right: 1px solid var(--lab-border);
+}
+
+.code-lab .activity-icon {
+  width: 48px;
+  height: 48px;
+
+  position: relative;
+
+  border: none;
+  border-left: 2px solid transparent;
+
+  background: transparent;
+  color: var(--lab-muted);
+
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.code-lab .activity-icon:hover {
+  color: var(--lab-primary);
+  background: var(--lab-hover);
+}
+
+.code-lab .activity-icon.active {
+  color: var(--lab-primary);
+  border-left-color: var(--lab-primary);
+  background: var(--lab-primary-soft);
+}
+
+.code-lab .lock-mini {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  font-size: 9px;
+}
+
+.code-lab .activity-spacer {
+  flex: 1;
+}
+
+.code-lab .account-icon {
+  margin-bottom: 8px;
+}
+
+/* ==========================================
+   EXPLORER PANEL
+========================================== */
+
+.code-lab .explorer-panel {
+  width: 210px;
+  min-width: 190px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow-y: auto;
+
+  background: var(--lab-panel);
+  border-right: 1px solid var(--lab-border);
+}
+
+.code-lab .explorer-heading {
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 14px;
+
+  font-size: 10px;
+  letter-spacing: 1px;
+
+  color: var(--lab-secondary);
+}
+
+.code-lab .project-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 10px 12px;
+
+  font-size: 11px;
+  color: var(--lab-text);
+}
+
+.code-lab .folder-icon {
+  color: #D5AD5C;
+}
+
+.code-lab .file-list {
+  padding: 0 0 10px;
+}
+
+.code-lab .folder-row,
+.code-lab .file-row {
+  height: 29px;
+  width: 100%;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 0 12px;
+
+  border: none;
+  background: transparent;
+
+  color: var(--lab-secondary);
+  font-size: 11px;
+  text-align: left;
+}
+
+.code-lab .file-row {
+  cursor: pointer;
+}
+
+.code-lab .file-row:hover {
+  background: var(--lab-hover);
+}
+
+.code-lab .selected-file {
+  background: var(--lab-primary-soft);
+  color: var(--lab-text);
+}
+
+.code-lab .file-indent {
+  width: 17px;
+}
+
+.code-lab .js-icon,
+.code-lab .css-icon,
+.code-lab .html-icon,
+.code-lab .image-icon {
+  width: 16px;
+  height: 16px;
+
+  display: inline-grid;
+  place-items: center;
+
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.code-lab .js-icon {
+  color: #252525;
+  background: #E8D65B;
+}
+
+.code-lab .css-icon {
+  color: #FFFFFF;
+  background: #3979C6;
+}
+
+.code-lab .html-icon {
+  color: #FFFFFF;
+  background: #DF7946;
+}
+
+.code-lab .image-icon {
+  color: var(--lab-accent);
+}
+
+.code-lab .muted-file {
+  color: var(--lab-muted);
+  cursor: default;
+}
+
+.code-lab .explorer-divider {
+  height: 1px;
+  margin: 8px 0;
+  background: var(--lab-border);
+}
+
+.code-lab .locked-heading {
+  display: flex;
+  justify-content: space-between;
+
+  padding: 12px;
+
+  font-size: 9px;
+  letter-spacing: 0.8px;
+
+  color: var(--lab-muted);
+}
+
+.code-lab .locked-feature {
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 0 12px;
+
+  border: none;
+  background: transparent;
+
+  color: var(--lab-muted);
+  font-size: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.code-lab .locked-feature:hover {
+  background: var(--lab-hover);
+  color: var(--lab-text);
+}
+
+.code-lab .locked-feature-icon {
+  width: 15px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.code-lab .feature-lock {
+  margin-left: auto;
+  font-size: 9px;
+}
+
+.code-lab .explorer-bottom {
+  margin-top: auto;
+  padding: 12px;
+
+  border-top: 1px solid var(--lab-border);
+
+  font-size: 9px;
+  line-height: 1.8;
+
+  color: var(--lab-muted);
+}
+
+.code-lab .explorer-bottom button {
+  display: block;
+
+  width: 100%;
+  padding: 3px 0;
+  border: none;
+  background: transparent;
+
+  color: var(--lab-primary);
+  font-size: 10px;
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.code-lab .explorer-bottom button:hover {
+  color: var(--lab-text);
+}
+
+/* ==========================================
+   EDITOR SECTION
+========================================== */
+
+.code-lab .editor-section {
+  flex: 1;
+  min-width: 250px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow: hidden;
+
+  background: var(--lab-editor);
+}
+
+/* Editor Tabs */
+
+.code-lab .editor-tabs {
+  height: 39px;
+  min-height: 39px;
+
+  display: flex;
+  align-items: stretch;
+
+  background: var(--lab-panel);
+  border-bottom: 1px solid var(--lab-border);
+}
+
+.code-lab .editor-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0 13px;
+
+  font-size: 11px;
+  color: var(--lab-secondary);
+}
+
+.code-lab .active-tab {
+  background: var(--lab-editor);
+  border-top: 1px solid var(--lab-primary);
+  color: var(--lab-text);
+}
+
+.code-lab .tab-close {
+  margin-left: 10px;
+  font-size: 15px;
+}
+
+.code-lab .editor-tab-placeholder {
+  display: flex;
+  align-items: center;
+
+  padding: 0 12px;
+
+  color: var(--lab-muted);
+}
+
+.code-lab .editor-tab-actions {
+  margin-left: auto;
+
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  padding: 0 15px;
+
+  color: var(--lab-muted);
+  font-size: 13px;
+}
+
+/* Breadcrumb */
+
+.code-lab .editor-breadcrumb {
+  height: 33px;
+  min-height: 33px;
+
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 0 17px;
+
+  font-size: 10px;
+  color: var(--lab-secondary);
+
+  background: var(--lab-panel-alt);
+}
+
+/* ==========================================
+   CODE TOOLBAR
+========================================== */
+
+.code-lab .code-toolbar {
+  height: 43px;
+  min-height: 43px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 16px;
+
+  background: var(--lab-panel-alt);
+
+  border-top: 1px solid var(--lab-border);
+  border-bottom: 1px solid var(--lab-border);
+}
+
+.code-lab .code-toolbar-left,
+.code-lab .code-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.code-lab .code-toolbar-left {
+  font-size: 11px;
+  color: var(--lab-secondary);
+}
+
+.code-lab .editor-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+
+  background: var(--lab-accent);
+}
+
+.code-lab .language-select {
+  padding: 6px 8px;
+
+  border: 1px solid var(--lab-border);
+  border-radius: 4px;
+
+  background: var(--lab-panel);
+  color: var(--lab-text);
+
+  font-size: 10px;
+  outline: none;
+}
+
+.code-lab .language-select:focus {
+  border-color: var(--lab-primary);
+}
+
+.code-lab .run-review-btn {
+  padding: 7px 12px;
+
+  border: 1px solid var(--lab-primary);
+  border-radius: 4px;
+
+  background: var(--button-bg);
+  color: #FFFFFF;
+
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.code-lab .run-review-btn:hover {
+  background: var(--button-hover);
+  border-color: var(--lab-primary-hover);
+}
+
+/* ==========================================
+   CODE EDITOR AREA
+========================================== */
+
+.code-lab .code-editor-area {
+  flex: 1;
+  min-height: 0;
+
+  display: flex;
+  overflow: auto;
+
+  background: var(--lab-editor);
+}
+
+.code-lab .line-number-column {
+  min-width: 48px;
+
+  padding: 13px 12px 13px 0;
+
+  border-right: 1px solid var(--lab-border);
+
+  color: var(--lab-muted);
+
+  text-align: right;
+  font-family: Consolas, monospace;
+  font-size: 13px;
+  line-height: 24px;
+
+  user-select: none;
+}
+
+.code-lab .code-input {
+  flex: 1;
+
+  min-width: 0;
+  min-height: 100%;
+
+  resize: none;
+
+  padding: 13px 15px;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+  color: var(--lab-text);
+
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  line-height: 24px;
+
+  tab-size: 2;
+  white-space: pre;
+  overflow: auto;
+}
+
+.code-lab .code-input::placeholder {
+  color: var(--lab-muted);
+}
+
+/* ==========================================
+   EDITOR STATUS BAR
+========================================== */
+
+.code-lab .editor-statusbar {
+  height: 25px;
+  min-height: 25px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 12px;
+
+  background: var(--lab-panel-alt);
+  color: var(--lab-secondary);
+
+  font-size: 9px;
+
+  border-top: 1px solid var(--lab-border);
+}
+
+.code-lab .editor-statusbar span:first-child {
+  color: var(--lab-success);
+}
+
+.code-lab .status-divider {
+  padding: 0 7px;
+  color: var(--lab-muted);
+}
+
+/* ==========================================
+   AI REVIEW PANEL
+========================================== */
+
+.code-lab .ai-review-panel {
+  width: 290px;
+  min-width: 260px;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow-y: auto;
+
+  background: var(--lab-panel);
+  border-left: 1px solid var(--lab-border);
+}
+
+.code-lab .ai-panel-heading {
+  height: 58px;
+  min-height: 58px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 14px;
+
+  border-bottom: 1px solid var(--lab-border);
+}
+
+.code-lab .ai-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.code-lab .ai-panel-logo {
+  width: 29px;
+  height: 29px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 7px;
+
+  background: var(--lab-primary-soft);
+  color: var(--lab-primary);
+
+  font-size: 16px;
+}
+
+.code-lab .ai-panel-title h3 {
+  margin: 0;
+
+  font-size: 12px;
+  color: var(--lab-text);
+}
+
+.code-lab .ai-panel-title p {
+  margin: 3px 0 0;
+
+  color: var(--lab-muted);
+  font-size: 9px;
+}
+
+.code-lab .ai-ready {
+  padding: 4px 7px;
+
+  border-radius: 4px;
+
+  background: var(--lab-success-bg);
+  color: var(--lab-success);
+
+  font-size: 8px;
+  letter-spacing: 0.5px;
+}
+
+/* ==========================================
+   AI EMPTY STATE
+========================================== */
+
+.code-lab .ai-empty-state {
+  padding: 25px 16px;
+  text-align: center;
+}
+
+.code-lab .ai-empty-icon {
+  width: 53px;
+  height: 53px;
+
+  margin: 3px auto 17px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 14px;
+
+  background: var(--lab-primary-soft);
+  border: 1px solid var(--lab-border);
+
+  color: var(--lab-primary);
+  font-size: 26px;
+}
+
+.code-lab .ai-empty-state h2 {
+  margin: 0 0 9px;
+
+  color: var(--lab-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.code-lab .ai-empty-state > p {
+  max-width: 230px;
+  margin: 0 auto;
+
+  color: var(--lab-secondary);
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+/* Review Checklist */
+
+.code-lab .review-check-list {
+  margin: 23px 0;
+  text-align: left;
+}
+
+.code-lab .review-check-list > div {
+  height: 39px;
+
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border-bottom: 1px solid var(--lab-border);
+
+  color: var(--lab-secondary);
+  font-size: 10px;
+}
+
+.code-lab .check-bug,
+.code-lab .check-security,
+.code-lab .check-quality {
+  width: 20px;
+
+  text-align: center;
+  font-size: 15px;
+}
+
+.code-lab .check-bug {
+  color: var(--lab-warning);
+}
+
+.code-lab .check-security {
+  color: var(--lab-primary);
+}
+
+.code-lab .check-quality {
+  color: var(--lab-success);
+}
+
+.code-lab .check-available {
+  margin-left: auto;
+  color: var(--lab-success);
+}
+
+/* Analyse Button */
+
+.code-lab .analyse-btn {
+  width: 100%;
+  padding: 11px;
+
+  border: 1px solid var(--lab-primary);
+  border-radius: 5px;
+
+  background: var(--button-bg);
+  color: #FFFFFF;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.code-lab .analyse-btn:hover {
+  background: var(--button-hover);
+  border-color: var(--lab-primary-hover);
+}
+
+.code-lab .ai-small-note {
+  margin-top: 12px !important;
+
+  font-size: 9px !important;
+  color: var(--lab-muted) !important;
+}
+
+/* ==========================================
+   AI REVIEW RESULTS
+========================================== */
+
+.code-lab .ai-results {
+  padding: 17px 14px;
+}
+
+.code-lab .review-provider-warning {
+  margin: 0 0 12px;
+  padding: 10px;
+  border: 1px solid var(--lab-warning);
+  border-radius: 6px;
+  background: var(--lab-panel-alt);
+  color: var(--lab-text);
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.code-lab .analysis-success {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+
+  color: var(--lab-success);
+
+  font-size: 9px;
+  letter-spacing: 0.7px;
+}
+
+.code-lab .analysis-success span {
+  width: 17px;
+  height: 17px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: var(--lab-success-bg);
+}
+
+.code-lab .ai-results > h3 {
+  margin: 20px 0 12px;
+
+  color: var(--lab-text);
+  font-size: 14px;
+}
+
+/* Quality Score */
+
+.code-lab .quality-score-card {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 13px;
+
+  border: 1px solid var(--lab-border);
+  border-radius: 7px;
+
+  background: var(--lab-panel-alt);
+}
+
+.code-lab .score-circle {
+  width: 55px;
+  height: 55px;
+  min-width: 55px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 4px solid var(--lab-success);
+  border-radius: 50%;
+
+  color: var(--lab-success);
+}
+
+.code-lab .score-circle strong {
+  font-size: 17px;
+}
+
+.code-lab .score-circle span {
+  font-size: 8px;
+}
+
+.code-lab .quality-score-card > div:last-child strong {
+  color: var(--lab-text);
+  font-size: 11px;
+}
+
+.code-lab .quality-score-card p {
+  margin: 5px 0 0;
+
+  color: var(--lab-secondary);
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+/* Findings */
+
+.code-lab .findings-title {
+  margin: 23px 0 10px;
+
+  color: var(--lab-muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.code-lab .finding-item {
+  margin-bottom: 9px;
+  padding: 11px;
+
+  border: 1px solid var(--lab-border);
+  border-radius: 6px;
+
+  background: var(--lab-panel-alt);
+}
+
+.code-lab .finding-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: var(--lab-text);
+
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.code-lab .finding-heading span {
+  font-size: 13px;
+}
+
+.code-lab .finding-good .finding-heading span {
+  color: var(--lab-success);
+}
+
+.code-lab .finding-warning .finding-heading span {
+  color: var(--lab-warning);
+}
+
+.code-lab .finding-security .finding-heading span {
+  color: var(--lab-primary);
+}
+
+.code-lab .finding-item p {
+  margin: 8px 0 0;
+
+  color: var(--lab-secondary);
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.code-lab .demo-disclaimer {
+  margin: 14px 0;
+  padding: 9px;
+
+  border: 1px solid var(--lab-border);
+  border-radius: 5px;
+
+  background: var(--lab-primary-soft);
+  color: var(--lab-secondary);
+
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.code-lab .review-again-btn {
+  margin-top: 4px;
+}
+
+/* ==========================================
+   AI PANEL FOOTER
+========================================== */
+
+.code-lab .ai-panel-footer {
+  margin-top: auto;
+  padding: 13px;
+
+  border-top: 1px solid var(--lab-border);
+
+  color: var(--lab-muted);
+
+  font-size: 9px;
+  text-align: center;
+}
+
+.code-lab .ai-panel-footer span {
+  color: var(--lab-primary);
+}
+
+/* ==========================================
+   BOTTOM STATUS BAR
+========================================== */
+
+.code-lab .vs-bottom-bar {
+  height: 25px;
+  min-height: 25px;
+
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  padding: 0 12px;
+
+  background: var(--button-bg);
+  color: #FFFFFF;
+
+  font-size: 9px;
+}
+
+.code-lab .vs-bottom-bar button {
+  border: none;
+  background: transparent;
+
+  color: #FFFFFF;
+  font-size: 9px;
+
+  cursor: pointer;
+}
+
+.code-lab .bottom-separator {
+  padding: 0 8px;
+}
+
+/* ==========================================
+   SCROLLBAR
+========================================== */
+
+.code-lab .explorer-panel,
+.code-lab .ai-review-panel,
+.code-lab .code-editor-area,
+.code-lab .code-input {
+  scrollbar-width: thin;
+  scrollbar-color: var(--lab-border) transparent;
+}
+
+.code-lab ::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+.code-lab ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.code-lab ::-webkit-scrollbar-thumb {
+  background: var(--lab-border);
+  border-radius: 8px;
+}
+
+.code-lab ::-webkit-scrollbar-thumb:hover {
+  background: var(--lab-primary);
+}
+
+/* ==========================================
+   SMOOTH THEME TRANSITIONS
+========================================== */
+
+.code-lab,
+.code-lab .vs-topbar,
+.code-lab .activity-bar,
+.code-lab .explorer-panel,
+.code-lab .editor-section,
+.code-lab .editor-tabs,
+.code-lab .editor-breadcrumb,
+.code-lab .code-toolbar,
+.code-lab .code-editor-area,
+.code-lab .ai-review-panel,
+.code-lab .ai-panel-heading,
+.code-lab .ai-empty-icon,
+.code-lab .quality-score-card,
+.code-lab .finding-item,
+.code-lab .editor-statusbar,
+.code-lab .vs-bottom-bar {
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+========================================== */
+
+@media (max-width: 1050px) {
+  .code-lab .ai-review-panel {
+    width: 250px;
+    min-width: 230px;
+  }
+
+  .code-lab .explorer-panel {
+    width: 180px;
+    min-width: 170px;
+  }
+}
+
+@media (max-width: 800px) {
+  .code-lab .explorer-panel {
+    display: none;
+  }
+
+  .code-lab .ai-review-panel {
+    width: 230px;
+    min-width: 210px;
+  }
+
+  .code-lab .vs-top-title {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .code-lab {
+    min-height: 500px;
+  }
+
+  .code-lab .vs-topbar {
+    padding: 0 9px;
+  }
+
+  .code-lab .vs-brand {
+    font-size: 12px;
+  }
+
+  .code-lab .guest-status {
+    display: none;
+  }
+
+  .code-lab .top-login {
+    padding: 7px 9px;
+    font-size: 10px;
+  }
+
+  .code-lab .activity-bar {
+    width: 38px;
+    min-width: 38px;
+  }
+
+  .code-lab .activity-icon {
+    width: 38px;
+    font-size: 19px;
+  }
+
+  .code-lab .ai-review-panel {
+    display: none;
+  }
+
+  .code-lab .editor-section {
+    min-width: 0;
+  }
+
+  .code-lab .code-toolbar {
+    padding: 0 8px;
+  }
+
+  .code-lab .code-toolbar-left {
+    display: none;
+  }
+
+  .code-lab .language-select {
+    max-width: 110px;
+  }
+
+  .code-lab .run-review-btn {
+    padding: 7px 8px;
+  }
+
+  .code-lab .editor-statusbar,
+  .code-lab .vs-bottom-bar,
+  .code-lab .vs-bottom-bar button {
+    font-size: 8px;
+  }
+}
+
+/* Solid action colours maintain contrast in both themes. */
+/* Functional editor controls retain the original VS Code-inspired palette/layout. */
+.code-lab .lab-icon-btn,.code-lab .tab-name,.code-lab .lab-tool-btn {background:transparent;color:var(--lab-secondary);border:0;cursor:pointer;font:inherit;}
+.code-lab .lab-icon-btn {padding:4px 7px;border-radius:4px;}
+.code-lab .lab-icon-btn:hover,.code-lab .lab-tool-btn:hover,.code-lab .tab-name:hover {background:var(--lab-hover);color:var(--lab-text);}
+.code-lab button:disabled {opacity:.45;cursor:not-allowed;}
+.code-lab .editor-tabs {overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;}
+.code-lab .editor-tab {flex-shrink:0;padding:0 6px 0 10px;gap:2px;white-space:nowrap;}
+.code-lab .tab-name {display:flex;align-items:center;gap:7px;height:100%;font-size:11px;padding:0 4px;}
+.code-lab .tab-close {margin:0;font-size:16px;}
+.code-lab .editor-tab-actions {gap:3px;flex-shrink:0;padding:0 6px;}
+.code-lab .editor-tab-placeholder {flex-shrink:0;}
+.code-lab .file-type-icon {display:inline-flex;align-items:center;justify-content:center;min-width:17px;font-size:10px;font-weight:700;flex-shrink:0;}
+.code-lab .jsx-icon{color:#38bdf8}.code-lab .py-icon{color:#3776ab}.code-lab .java-icon{color:#e76f00}.code-lab .c-icon{color:#60a5fa}.code-lab .cpp-icon{color:#6595dd}.code-lab .json-icon{color:#bd8e22}.code-lab .text-icon{color:var(--lab-muted)}
+.code-lab .locked-feature-icon svg{width:15px;height:15px;display:block;}
+.code-lab .project-heading {cursor:pointer;}.code-lab .project-heading .lab-icon-btn{margin-left:auto;}
+.code-lab .project-create-actions{margin-left:auto;display:flex;align-items:center;gap:2px;}
+.code-lab .project-create-actions .lab-icon-btn{margin-left:0;}
+.code-lab .lab-menu {display:flex;flex-direction:column;padding:5px;gap:2px;background:var(--lab-panel);border:1px solid var(--lab-border);}
+.code-lab .lab-menu button {text-align:left;padding:6px 8px;color:var(--lab-text);background:transparent;font-size:11px;font-weight:400;}
+.code-lab .lab-menu button:hover {background:var(--lab-hover);}
+.code-lab .editor-menu {position:absolute;right:8px;top:40px;min-width:160px;z-index:10;box-shadow:var(--shadow);}
+.code-lab .editor-section {position:relative;}
+.code-lab .code-toolbar {gap:5px;min-height:43px;height:auto;flex-wrap:wrap;padding:7px 10px;}
+.code-lab .code-toolbar-right {flex-wrap:wrap;gap:5px;}
+.code-lab .lab-tool-btn {font-size:10px;padding:6px;border:1px solid var(--lab-border);border-radius:4px;white-space:nowrap;}
+.code-lab .lab-sidebar-content {display:flex;flex-direction:column;gap:9px;padding:10px;overflow:auto;font-size:11px;}
+.code-lab .lab-sidebar-content input:not([type=checkbox]),.code-lab .lab-sidebar-content textarea,.code-lab .stdin-label textarea,.code-lab .terminal-command input {min-width:0;width:100%;padding:7px;border:1px solid var(--lab-border);border-radius:4px;background:var(--lab-editor);color:var(--lab-text);font:inherit;}
+.code-lab .lab-action {background:var(--button-bg);color:white;border-radius:4px;padding:7px 9px;font-size:11px;}
+.code-lab .lab-check {display:flex;align-items:center;gap:6px;}
+.code-lab .lab-sidebar-content small,.code-lab .lab-record small {color:var(--lab-muted);font-size:10px;overflow-wrap:anywhere;}
+.code-lab .search-result,.code-lab .lab-record {text-align:left;display:flex;flex-direction:column;gap:5px;padding:8px;background:var(--lab-panel-alt);color:var(--lab-text);border:1px solid var(--lab-border);border-radius:4px;font-size:11px;overflow-wrap:anywhere;}
+.code-lab .search-result:hover{background:var(--lab-hover);}.code-lab .search-result span{font-weight:400;color:var(--lab-secondary);}
+.code-lab .lab-record button {align-self:flex-start;background:var(--lab-hover);color:var(--lab-text);padding:4px 7px;border-radius:3px;font-size:10px;}
+.code-lab .painted-editor {overflow:hidden;position:relative;}
+.code-lab .painted-editor .line-number-column {overflow:hidden;height:100%;flex-shrink:0;}
+.code-lab .editor-surface {position:relative;flex:1;min-width:0;min-height:0;overflow:hidden;}
+.code-lab .syntax-paint,.code-lab .editor-surface .code-input {position:absolute;inset:0;margin:0;width:100%;height:100%;min-height:0;padding:13px 15px;font:13px/24px Consolas,'Courier New',monospace;letter-spacing:0;tab-size:2;white-space:pre;overflow:auto;word-wrap:normal;border:0;}
+.code-lab .syntax-paint {pointer-events:none;color:var(--lab-text);scrollbar-width:none;}
+.code-lab .syntax-paint::-webkit-scrollbar {display:none;}
+.code-lab .editor-surface .code-input {color:transparent;caret-color:var(--lab-text);background:transparent;-webkit-text-fill-color:transparent;}
+.code-lab .editor-surface .code-input::placeholder {-webkit-text-fill-color:var(--lab-muted);color:var(--lab-muted);}
+.code-lab .editor-surface .code-input::selection {background:color-mix(in srgb,var(--lab-primary) 30%,transparent);}
+.code-lab .syntax-keyword {color:#8957e5;}.code-lab .syntax-string {color:#116329;}.code-lab .syntax-number{color:#0550ae;}.code-lab .syntax-comment{color:var(--lab-muted);}.code-lab .syntax-tag{color:#953800;}
+.app.theme-dark .syntax-keyword{color:#ff7b72}.app.theme-dark .syntax-string{color:#a5d6ff}.app.theme-dark .syntax-number{color:#79c0ff}.app.theme-dark .syntax-tag{color:#7ee787}
+.code-lab .empty-editor {flex:1;display:grid;place-content:center;gap:12px;text-align:center;color:var(--lab-muted);font-size:13px;}
+.code-lab .lab-terminal {height:clamp(160px,32vh,320px);flex-shrink:0;display:flex;flex-direction:column;border-top:1px solid var(--lab-border);background:var(--lab-editor);min-height:0;}
+.code-lab .lab-terminal header {display:flex;justify-content:space-between;padding:3px 8px;border-bottom:1px solid var(--lab-border);}
+.code-lab .lab-terminal header button {background:transparent;color:var(--lab-muted);font-size:11px;padding:7px;}
+.code-lab .lab-terminal header button.selected{color:var(--lab-text);border-bottom:1px solid var(--lab-primary);}
+.code-lab .lab-terminal pre {flex:1;min-height:0;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;font:12px/1.5 Consolas,monospace;}
+.code-lab .lab-terminal iframe {width:100%;flex:1;min-height:0;border:0;background:white;}
+.code-lab .stdin-label {display:flex;gap:7px;align-items:center;padding:3px 8px;font-size:10px;color:var(--lab-muted);}
+.code-lab .stdin-label textarea{resize:vertical;font-family:Consolas,monospace;}
+.code-lab .terminal-command {display:flex;align-items:center;gap:8px;padding:5px 8px;font:12px Consolas,monospace;}
+.code-lab .terminal-command button{color:var(--lab-text);background:var(--lab-hover);padding:5px 8px;font-size:10px;border-radius:4px;}
+.code-lab .lab-notice,.code-lab .lab-toast {padding:10px;font-size:12px;color:var(--lab-text);background:var(--lab-panel-alt);border:1px solid var(--lab-border);border-radius:4px;overflow-wrap:anywhere;}
+.code-lab .lab-notice {margin:8px;}.code-lab .lab-toast {position:fixed;bottom:38px;right:18px;max-width:340px;z-index:60;display:flex;gap:10px;align-items:center;box-shadow:var(--shadow);}
+.code-lab .lab-toast button {color:var(--lab-text);background:transparent;}
+.code-lab .ai-review-panel {overflow:auto;}.code-lab .ai-results{overflow:visible;}
+@media(max-width:900px){.code-lab .code-toolbar-left{display:none}.code-lab .code-toolbar-right{width:100%;}.code-lab .editor-statusbar{font-size:8px;}.code-lab .editor-statusbar .lab-icon-btn{font-size:8px;}}
+@media(max-width:600px){.code-lab .vs-workspace{position:relative}.code-lab .explorer-panel{display:flex;position:absolute;z-index:12;left:38px;top:0;bottom:0;box-shadow:var(--shadow)}.code-lab .ai-review-panel{display:flex;position:absolute;right:0;top:0;bottom:0;max-width:80vw;z-index:11;box-shadow:var(--shadow)}.code-lab .editor-statusbar>div:last-child{overflow:hidden;white-space:nowrap;}.code-lab .lab-tool-btn{padding:5px;}}
+
+@media(min-width:601px) and (max-width:800px){.code-lab .vs-workspace{position:relative}.code-lab .explorer-panel{display:flex;position:absolute;z-index:12;left:48px;top:0;bottom:0;box-shadow:var(--shadow)}}
+
+/* VS Code-style bottom panel resizing */
+
+.code-lab .editor-section {
+  min-height: 0;
+}
+
+.code-lab .editor-section > .code-editor-area,
+.code-lab .editor-section > .empty-editor {
+  flex: 1 1 0;
+  min-height: 80px;
+  overflow: hidden;
+}
+
+.code-lab .lab-terminal {
+  position: relative;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.code-lab .terminal-resizer {
+  flex: 0 0 6px;
+  width: 100%;
+  min-height: 6px;
+  cursor: ns-resize;
+  touch-action: none;
+  user-select: none;
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+
+.code-lab .terminal-resizer:hover,
+.code-lab .terminal-resizer:active,
+.code-lab .terminal-resizer:focus-visible {
+  background: var(--lab-primary, #007acc);
+  outline: none;
+}
+
+.code-lab .lab-terminal > header,
+.code-lab .lab-terminal > .stdin-label,
+.code-lab .lab-terminal > .terminal-command {
+  flex: 0 0 auto;
+}
+
+.code-lab .lab-terminal pre,
+.code-lab .lab-terminal iframe {
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: auto;
+}
+
+.code-lab .lab-terminal .stdin-label textarea {
+  min-height: 38px;
+  max-height: 60px;
+}
+
+.code-lab {
+  font-family: var(--font-ui);
+}
+
+.code-lab .syntax-paint,
+.code-lab .editor-surface .code-input,
+.code-lab .line-number-column,
+.code-lab .code-input {
+  font-family: var(--font-code);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 24px;
+  letter-spacing: 0;
+}
+
+.code-lab .lab-terminal pre,
+.code-lab .terminal-command,
+.code-lab .stdin-label textarea {
+  font-family: var(--font-code);
+  font-size: 13px;
+}
+
+.code-lab .folder-row,
+.code-lab .file-row {
+  font-size: 12px;
+}
+
+.code-lab .run-review-btn {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.code-lab .explorer-heading {
+  font-size: 11px;
+  font-weight: 600;
+}
+/* File management additions — reuse existing theme tokens. */
+.code-lab .lab-autosave{background:transparent;color:var(--lab-secondary);border:1px solid var(--lab-border);border-radius:4px;padding:4px 7px;font-size:11px;cursor:pointer;white-space:nowrap;}
+.code-lab .lab-autosave:hover{background:var(--lab-hover);}
+.code-lab .lab-dirty-dot{font-size:9px;color:var(--lab-warning);margin-left:auto;}
+.code-lab .editor-live-dot.is-dirty{background:var(--lab-warning);}
+.code-lab .lab-folder-toggle{background:transparent;color:var(--lab-text);border:0;text-align:left;font-size:12px;flex:1;cursor:pointer;overflow:hidden;text-overflow:ellipsis;}
+.code-lab .folder-row-actions{display:flex;align-items:center;gap:1px;margin-left:auto;}
+.code-lab .folder-row-actions .lab-icon-btn{width:20px;height:20px;padding:0;font-size:12px;}
+.code-lab .lab-help-backdrop{position:fixed;inset:0;z-index:70;background:#0008;display:grid;place-items:center;padding:16px;}
+.code-lab .lab-help{width:min(460px,100%);max-height:80vh;overflow:auto;padding:24px;border:1px solid var(--lab-border);border-radius:10px;background:var(--lab-panel);color:var(--lab-text);font-size:14px;}
+.code-lab .lab-help header,.code-lab .lab-help dl div{display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.code-lab .lab-help header{margin-bottom:16px;}.code-lab .lab-help h2{font-size:20px;}.code-lab .lab-help p{margin:12px 0;}.code-lab .lab-help dd{color:var(--lab-muted);}.code-lab .lab-help dl div{padding:8px 0;border-bottom:1px solid var(--lab-border);}.code-lab .lab-help header button{background:transparent;color:var(--lab-text);font-size:22px;}
+.code-lab:fullscreen{height:100vh;width:100vw;}
+
+
+/* FIX THEME SWITCHER DROPDOWN OVERLAP */
+
+.code-lab .vs-topbar {
+  position: relative;
+  z-index: 50;
+  overflow: visible;
+}
+
+.code-lab .vs-top-actions {
+  overflow: visible;
+}
+
+.app .code-lab .theme-menu {
+  position: relative;
+  z-index: 51;
+  overflow: visible;
+}
+
+.app .code-lab .theme-menu .theme-choices {
+  z-index: 52;
+}
+
+
+/* ==========================================
+   CODE AUTOCOMPLETE
+========================================== */
+
+.cg-completions {
+  position: absolute;
+  bottom: 16px;
+  right: 20px;
+  width: min(280px, calc(100% - 40px));
+  max-height: 60%;
+  overflow-y: auto;
+  z-index: 50;
+  background: var(--lab-panel);
+  color: var(--lab-text);
+  border: 1px solid var(--lab-border);
+  border-radius: 8px;
+  padding: 5px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  font-family: Consolas, monospace;
+}
+
+.cg-completions-heading {
+  padding: 8px 10px;
+  font-size: 11px;
+  color: var(--lab-muted);
+  border-bottom: 1px solid var(--lab-border);
+}
+
+.cg-completion {
+  padding: 8px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s ease;
+}
+
+.cg-completion:hover,
+.cg-completion.selected {
+  background: var(--lab-primary-soft);
+  color: var(--lab-text);
+}
+
+
+
+/* ==========================================
+   LIVE SYNTAX ERROR DETECTION
+========================================== */
+
+.cg-editor-with-diagnostics {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.cg-error-line {
+  color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.12);
+  font-weight: 700;
+  border-left: 3px solid #ef4444;
+  border-radius: 2px;
+}
+
+.cg-diagnostic-status {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  background: var(--lab-panel);
+  color: var(--lab-muted);
+  border-top: 1px solid var(--lab-border);
+  font-size: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cg-diagnostic-status.has-error {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.08);
+}

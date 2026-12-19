@@ -1,0 +1,209 @@
+/* =========================================
+   Code Genie - SHARED THEME SWITCHER
+========================================= */
+
+/*
+  The visual design of .theme-switcher
+  is already defined in App.css.
+
+  This file handles positioning on other pages.
+*/
+
+.theme-switcher {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  flex-shrink: 0;
+}
+
+/* =========================================
+   AUTH PAGE HEADER
+========================================= */
+
+.auth-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.auth-top .navbar-brand {
+  flex-shrink: 0;
+}
+
+.auth-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+  flex-shrink: 0;
+}
+
+.auth-top-actions .theme-switcher {
+  margin: 0;
+}
+
+.auth-top-actions .back-home {
+  white-space: nowrap;
+}
+
+/* =========================================
+   WORKSPACE SETUP THEME POSITION
+========================================= */
+
+.workspace-page {
+  position: relative;
+}
+
+.workspace-theme-control {
+  position: absolute;
+  top: 24px;
+  right: 8%;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.workspace-theme-control .theme-switcher {
+  margin: 0;
+}
+
+/* =========================================
+   CODE LAB BRANDING
+========================================= */
+
+.code-lab .vs-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.code-lab .vs-brand .navbar-logo,
+.code-lab .vs-brand .vs-logo {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.code-lab .vs-brand .navbar-brand-name {
+  font-size: 16px;
+  font-weight: 700;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.code-lab .vs-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.code-lab .vs-top-actions .theme-switcher {
+  margin: 0;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 850px) {
+  .auth-top-actions {
+    gap: 12px;
+  }
+
+  .workspace-theme-control {
+    right: 5%;
+  }
+}
+
+@media (max-width: 650px) {
+  .auth-top {
+    height: auto;
+    min-height: 80px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .auth-top .navbar-brand {
+    gap: 8px;
+  }
+
+  .auth-top-actions {
+    margin-left: auto;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .workspace-theme-control {
+    top: 16px;
+    right: 16px;
+  }
+
+  .code-lab .vs-top-actions {
+    gap: 6px;
+  }
+
+  .code-lab .vs-brand .navbar-logo {
+    width: 26px;
+    height: 26px;
+  }
+
+  .code-lab .vs-brand .navbar-brand-name {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .code-lab .vs-brand .navbar-brand-name {
+    display: none;
+  }
+
+  .code-lab .vs-top-actions .theme-switcher {
+    gap: 2px;
+    padding: 3px;
+  }
+
+  .code-lab .vs-top-actions .theme-switcher button {
+    width: 27px;
+    height: 28px;
+    font-size: 14px;
+  }
+
+  .code-lab .guest-status {
+    display: none;
+  }
+}
+/* Expand in an overlay rather than shifting the existing navigation. */
+.app .theme-menu { position: relative; gap: 0; padding: 4px; overflow: visible; z-index: 30; }
+.app .theme-menu .theme-trigger { display: grid; place-items: center; }
+.theme-symbol { display:inline-block; animation: theme-symbol-in .35s ease; transition: transform .35s ease; }
+.theme-menu.is-open .theme-symbol { transform: rotate(180deg); }
+.app .theme-menu .theme-choices { position:absolute; top:calc(100% + 7px); right:0; display:flex; gap:4px; padding:5px; background:var(--surface-solid); border:1px solid var(--border); border-radius:8px; box-shadow:var(--shadow); opacity:0; visibility:hidden; transform:translateY(-8px) scale(.85); transform-origin:top right; transition:opacity .2s,transform .25s,visibility .25s; }
+.app .theme-menu.is-open .theme-choices { opacity:1; visibility:visible; transform:translateY(0) scale(1); }
+.theme-choices button span { display:inline-block; transition:transform .3s; }
+.theme-choices button:hover span { transform:rotate(25deg) scale(1.15); }
+@keyframes theme-symbol-in { from { opacity:.3; transform:rotate(-160deg) scale(.65); } to { opacity:1; transform:rotate(0) scale(1); } }
+@media(prefers-reduced-motion:reduce){ .theme-menu *, .theme-menu *::before { animation:none!important; transition:none!important; } }
+
+
+/* PROFESSIONAL THEME ICONS */
+
+.theme-switcher button svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.75;
+  flex-shrink: 0;
+  color: inherit;
+}
+
+.theme-switcher button span {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

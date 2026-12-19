@@ -1,0 +1,68 @@
+/* =========================================
+   CODE GENIE – THREE.JS + SCROLL ANIMATIONS
+   (additive; does not alter existing rules)
+========================================= */
+
+/* Three.js canvas layer, sits behind the page content */
+.cg-three-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 900ms var(--motion-ease, ease);
+}
+.cg-three-bg.cg-three-visible { opacity: 1; }
+.cg-three-bg canvas { display: block; }
+
+/* Let the canvas show through the home page, content stays on top */
+html.cg-three-on .app {
+  position: relative;
+  z-index: 1;
+  background: transparent;
+}
+
+/* Scroll reveal (uses `translate` so it never fights hover transforms) */
+.cg-reveal:not(.cg-in) {
+  opacity: 0;
+  translate: 0 26px;
+}
+.cg-reveal.cg-in {
+  animation: cgRevealUp 700ms var(--motion-ease, ease) var(--cg-delay, 0ms) both;
+}
+
+@keyframes cgRevealUp {
+  from { opacity: 0; translate: 0 26px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+/* Soft shimmer sweep on the primary hero button */
+.hero-buttons .primary-btn { position: relative; overflow: hidden; }
+.hero-buttons .primary-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.28) 50%, transparent 65%);
+  translate: -120% 0;
+  animation: cgShimmer 4.5s ease-in-out 1.5s infinite;
+  pointer-events: none;
+}
+@keyframes cgShimmer {
+  0%, 60% { translate: -120% 0; }
+  100%    { translate: 120% 0; }
+}
+
+/* Gentle glow pulse on the quality progress bar */
+.quality-progress-fill { animation: cgGlow 3s ease-in-out infinite; }
+@keyframes cgGlow {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.18); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cg-three-bg { display: none; }
+  .cg-reveal:not(.cg-in) { opacity: 1; translate: none; }
+  .cg-reveal.cg-in,
+  .hero-buttons .primary-btn::after,
+  .quality-progress-fill { animation: none !important; }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "code-genie-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "test": "node --test",
+    "migrate:mongodb": "node scripts/migrate-json-to-mongodb.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "mongoose": "^8.19.1",
+    "nodemailer": "^10.6.8",
+    "typescript": "5.8.3"
+  }
+}

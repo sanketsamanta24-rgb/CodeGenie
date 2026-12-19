@@ -1,0 +1,46 @@
+.personal-files .project-actions,
+.personal-files .project-paths {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.personal-files input[hidden] {
+  display: none;
+}
+.personal-files p {
+  margin: 16px 0;
+  font-size: 14px;
+}
+.personal-files article {
+  padding: 20px 0;
+  border-top: 1px solid #8492a54d;
+}
+.project-actions strong {
+  margin-right: auto;
+  overflow-wrap: anywhere;
+}
+.project-actions small {
+  opacity: 0.76;
+}
+.project-paths {
+  margin-top: 14px;
+  max-height: 230px;
+  overflow: auto;
+}
+.project-paths button {
+  border: 1px solid #8492a54d;
+  color: inherit;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 6px;
+  padding: 7px 10px;
+  font: 13px monospace;
+  overflow-wrap: anywhere;
+}
+.project-paths button:hover {
+  background: #5488ea28;
+}
+.personal-files [role="alert"] {
+  color: #df6545;
+}

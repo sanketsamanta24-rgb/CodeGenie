@@ -1,0 +1,15 @@
+{
+  "name": "code-genie",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently --kill-others \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "setup": "npm ci --prefix client && npm ci --prefix server && node setup.mjs",
+    "check:db": "node server/scripts/check-db.js",
+    "build": "npm run build --prefix client",
+    "test": "npm test --prefix server && node --test client/test/zip.test.js"
+  },
+  "devDependencies": {
+    "concurrently": "^10.0.7"
+  }
+}

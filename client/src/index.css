@@ -1,0 +1,44 @@
+html, body, #root { margin: 0; padding: 0; width: 100%; min-height: 100%; }
+html { background: #ffffff; }
+html:has(.app.theme-dark) { background: #0d1117; color-scheme: dark; }
+body, #root { min-height: 100vh; }
+/* Full-bleed application canvas: no browser-default white outer border. */
+html, body, #root { margin: 0 !important; padding: 0 !important; border: 0; width: 100%; min-height: 100%; }
+body { overflow-x: hidden; }
+#root > .app { margin: 0; padding: 0; max-width: none; width: 100%; min-height: 100vh; }
+html:has(.app.theme-light) { background: #ffffff; color-scheme: light; }
+
+/* GLOBAL TYPOGRAPHY SYSTEM */
+
+:root {
+  --font-ui: "Inter", sans-serif;
+  --font-heading: "Geist", sans-serif;
+  --font-code: "JetBrains Mono", monospace;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+button, input, textarea, select {
+  font-family: var(--font-ui);
+}
+
+button {
+  font-weight: 500;
+}
+
+pre, code, kbd {
+  font-family: var(--font-code);
+}
