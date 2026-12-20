@@ -31,7 +31,9 @@ export async function reviewWithGemini(code, language) {
   };
 
   const apiKey = process.env.GEMINI_API_KEY;
-  const model = process.env.GEMINI_MODEL || "gemini-3.8-flash";
+  const primary = process.env.GEMINI_MODEL?.trim() || "gemini-3.8-flash";
+  const backup = process.env.GEMINI_FALLBACK_MODEL?.trim();
+  const models = backup && backup !== primary ? [primary, backup] : [primary];
 
   if (!apiKey) {
     return {...fallback,warning:"Gemini is not configured. Showing local checks only."};
@@ -47,10 +49,16 @@ export async function reviewWithGemini(code, language) {
   }
 
   const timeoutMs = 90_000;
+  const deadline = Date.now() + timeoutMs;
+  let firstIssue = "";
+  for (const [index, model] of models.entries()) {
   const started = Date.now();
+  const budget = Math.max(1, Math.min(deadline-started, index===0 && models.length===2 ? 45000 : timeoutMs));
+  const signal = AbortSignal.timeout(budget);
+  const request = models.length===2 ? fetch : requestReview;
   let phase = "waiting for response headers";
   try {
-    const response = await requestReview(
+    const response = await request(
       `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
       {
         method: "POST",
@@ -60,7 +68,7 @@ export async function reviewWithGemini(code, language) {
           "x-goog-api-key": apiKey,
         },
 
-        signal: AbortSignal.timeout(timeoutMs),
+        signal,
 
         body: JSON.stringify({
           systemInstruction: {
@@ -115,10 +123,11 @@ export async function reviewWithGemini(code, language) {
           },
         }),
       },
-      started + timeoutMs,
+      started + budget,
     );
 
     if (!response.ok) {
+      response.body?.cancel().catch(()=>{});
       const error = new Error(`Gemini HTTP ${response.status}`);
       error.status = response.status;
       throw error;
@@ -147,8 +156,9 @@ export async function reviewWithGemini(code, language) {
 
     return {
       engine: "Gemini AI",
+      model,
       score: Math.round(Math.max(0, Math.min(100, result.score))),
-      summary: result.summary,
+      summary: models.length===2 ? model+" · "+result.summary : result.summary,
       fixedCode:
         code.length <= 6000 &&
         typeof result.fixedCode === "string" &&
@@ -176,15 +186,17 @@ export async function reviewWithGemini(code, language) {
       })),
     };
   } catch (error) {
-    if (error.name === "TimeoutError") {
-      const elapsed = Math.round((Date.now() - started) / 1000);
-      console.error("Gemini review failed: TimeoutError", elapsed + "s", phase);
-      return {
-        ...fallback,
-        warning: "Gemini did not respond in time (90s limit). Showing local checks only. Try Analyze again later.",
-      };
-    }
     const status = Number.isInteger(error.status) ? error.status : null;
+    const elapsed = Math.round((Date.now() - started) / 1000);
+    const timed = signal.aborted || error.name === "TimeoutError";
+    const cause = timed ? "timeout" : status ? "HTTP " + status : error.cause?.code || error.name;
+    console.warn("AI review",model,cause,elapsed+"s",phase);
+    if (index===0 && models.length===2 && (timed || [502,503,504].includes(status)) && deadline-Date.now()>3000) {
+      firstIssue = model+" ("+cause+"). ";
+      if(!timed) await new Promise(resolve=>setTimeout(resolve,1100));
+      continue;
+    }
+    if(timed) return {...fallback,warning:firstIssue+model+" timed out after "+elapsed+"s while "+phase+". Local checks only. Retry once later or try a smaller file."};
     const diagnostic =
       [502, 503, 504].includes(status)
         ? `Gemini is temporarily unavailable (HTTP ${status}). Try again later.`
@@ -203,8 +215,9 @@ export async function reviewWithGemini(code, language) {
     );
     return {
       ...fallback,
-      warning: `${diagnostic} Local static analysis was used instead.`,
+      warning: `${firstIssue}${model}: ${diagnostic} Local static analysis was used instead.`,
     };
+  }
   }
 }
 
