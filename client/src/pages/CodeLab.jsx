@@ -124,6 +124,18 @@ export default function CodeLab({
     [reviewBusy, setReviewBusy] = useState(false),
     [reviewError, setReviewError] = useState(""),
     [reviewVisible, setReviewVisible] = useState(() => window.innerWidth > 600);
+  const webFrame = useRef(null);
+  const [webOutput, setWebOutput] = useState("");
+  useEffect(() => {
+    function onLog(e) {
+      if (!webFrame.current || e.source !== webFrame.current.contentWindow ||
+          e.origin !== "null" || e.data?.kind !== "cg-log" || typeof e.data.line !== "string") return;
+      const line = e.data.line.slice(0, 2000);
+      setWebOutput(old => (old + "\n" + line).slice(-24000));
+    }
+    window.addEventListener("message", onLog);
+    return () => window.removeEventListener("message", onLog);
+  }, []);
   const [previewVersion, setPreviewVersion] = useState(0);
   const [formatting, setFormatting] = useState(false);
   // Resizable bottom panel (Terminal / Output / Preview).
@@ -1131,6 +1143,8 @@ export default function CodeLab({
     runController.current = controller;
     setPanel("Output");
     setRunning(true);
+    setPreview("");
+    setWebOutput("");
     setOutput(`$ run ${active}\nRunning…`);
     try {
       const r = await api(
@@ -1183,6 +1197,25 @@ export default function CodeLab({
     );
   }
 
+  function captureConsole(html) {
+    if (!html) return "";
+    const bridge = `<script>(() => {
+      let count=0;
+      const send = (...args) => {
+        if (++count>300) return;
+        const line=args.map(x=>{try{return typeof x==="object"?JSON.stringify(x):String(x)}catch{return "[object]"}}).join(" ");
+        parent.postMessage({kind:"cg-log",line:line.slice(0,2000)},"*");
+      };
+      for(const k of ["log","info","error","warn","debug"]){
+        const original=console[k].bind(console);
+        console[k]=(...a)=>{send(...a);original(...a)};
+      }
+      addEventListener("error",e=>send("Error:",e.message));
+      addEventListener("unhandledrejection",e=>send("Error:",String(e.reason)));
+    })()</script>`;
+    return html.replace(/<meta\b[^>]*Content-Security-Policy[^>]*>/i, tag=>tag+bridge);
+  }
+
   async function showPreview(external = false) {
     if (running) return;
     if (!isAuthenticated && !guestRunLanguages.includes(language)) {
@@ -1191,6 +1224,7 @@ export default function CodeLab({
     }
     const controller = new AbortController();
     runController.current = controller;
+    setWebOutput("$ run " + active);
     setPanel("Preview");
     setRunning(true);
     setPreview("");
@@ -1205,6 +1239,7 @@ export default function CodeLab({
       // Local HTML and CSS project preview
       if (["HTML", "CSS"].includes(language)) {
         const page = staticPreview(files, active, language);
+        setWebOutput("$ run " + active + "\nPreview ready");
         setPreview(page);
         if (external === true) externalPreview(page);
 
@@ -1220,6 +1255,7 @@ export default function CodeLab({
         { signal: controller.signal },
       );
       if (controller.signal.aborted) return;
+      setWebOutput("$ run " + active + "\nPreview ready");
       setPreview(r.html);
       setPreviewVersion((v) => v + 1);
     } catch (e) {
@@ -2360,16 +2396,23 @@ setPanel={setPanel}
               </div>
             )}
             {panel === "Preview" ? (
+              <div style={{display:"flex",flex:1,minHeight:0,minWidth:0}}>
               <iframe
+                ref={webFrame}
+                style={{minWidth:0,height:"100%"}}
                 key={previewVersion}
                 title="Code preview"
                 sandbox="allow-scripts"
-                srcDoc={preview}
+                srcDoc={captureConsole(preview)}
               />
+              <pre aria-label="Console output" style={{flex:"0 0 34%",boxSizing:"border-box",overflow:"auto",padding:10,margin:0,whiteSpace:"pre-wrap",overflowWrap:"anywhere",borderLeft:"1px solid #5676"}}><strong>Output</strong>{"\n"}{webOutput}</pre>
+              </div>
+            ) : panel === "Terminal" && preview && webOutput ? (
+              <pre style={{flex:"0 0 auto",maxHeight:"38%",overflow:"auto",margin:0,padding:8}}>{webOutput}</pre>
             ) : panel === "Output" ? (
               <>
-                <pre>{output || "Run a file to see output."}</pre>
-                {isAuthenticated && (
+                <pre>{(preview && webOutput) || output || "Run a file to see output."}</pre>
+                {isAuthenticated && !preview && (
                   <label className="stdin-label">
                     Input
                     <textarea
