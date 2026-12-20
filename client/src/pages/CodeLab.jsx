@@ -1,5 +1,5 @@
 import {
-  Files, Search, GitBranch, GitPullRequest, Users, MessageSquareCode,
+  ExternalLink, Files, Search, GitBranch, GitPullRequest, Users, MessageSquareCode,
   History, Settings, CircleUserRound, LogIn, LockKeyhole, Sparkles,
   ShieldCheck, Bug, CircleCheck, FolderPlus, FilePlus, Plus, Ellipsis, Play
 } from "lucide-react";
@@ -1157,7 +1157,33 @@ export default function CodeLab({
       }
     }
   }
-  async function showPreview() {
+  function externalPreview(html, copy = false) {
+    if (!html) return;
+    const bytes = new TextEncoder().encode(html);
+    if (bytes.length > 1125000) {
+      setNotice("Preview too large for a browser link. Use the Preview panel.");
+      return;
+    }
+    let raw = "";
+    for (let i=0; i<bytes.length; i+=8192)
+      raw += String.fromCharCode(...bytes.subarray(i, i+8192));
+    const url = new URL("/browser-preview.html", location.origin);
+    url.hash = btoa(raw);
+    if (!copy) {
+      window.open(url.href, "_blank", "noopener,noreferrer");
+      return;
+    }
+    if (!navigator.clipboard?.writeText) {
+      window.prompt("Copy this private snapshot link",url.href);
+      return;
+    }
+    navigator.clipboard.writeText(url.href).then(
+      () => setNotice("Preview link copied. Anyone with this link can read the preview code."),
+      () => window.prompt("Copy this private snapshot link", url.href)
+    );
+  }
+
+  async function showPreview(external = false) {
     if (running) return;
     if (!isAuthenticated && !guestRunLanguages.includes(language)) {
       locked("Preview for " + language);
@@ -1177,8 +1203,10 @@ export default function CodeLab({
               .filter(([f, v]) => f === active || v.trim()),
           );
       // Local HTML and CSS project preview
-      if (isAuthenticated && ["HTML", "CSS"].includes(language)) {
-        setPreview(staticPreview(files, active, language));
+      if (["HTML", "CSS"].includes(language)) {
+        const page = staticPreview(files, active, language);
+        setPreview(page);
+        if (external === true) externalPreview(page);
 
         setPreviewVersion((v) => v + 1);
 
@@ -2214,6 +2242,12 @@ export default function CodeLab({
                   requestAnimationFrame(()=>document.getElementById("cg-stdin")?.focus());
                 }} title="Set input before starting the program">Input</button>
               )}
+              {!readOnly && ["HTML","CSS"].includes(language) && (
+                <button className="lab-tool-btn" title="Open in browser" aria-label="Open in browser"
+                  disabled={running || !active} onClick={() => showPreview(true)}>
+                  <ExternalLink size={15} style={{verticalAlign:"middle"}} /> Browser
+                </button>
+              )}
               <button
                 className="run-review-btn"
                 onClick={running ? stopRun : run}
@@ -2314,6 +2348,16 @@ export default function CodeLab({
                 panel={panel}
 setPanel={setPanel}
               />
+            )}
+            {panel === "Preview" && preview && !readOnly && (
+              <div style={{display:"flex",gap:10,alignItems:"center",padding:"5px 10px",flexWrap:"wrap"}}>
+                <button className="lab-tool-btn" onClick={() => externalPreview(preview)}>
+                  <ExternalLink size={14} style={{verticalAlign:"middle"}} /> Open in browser
+                </button>
+                <button className="lab-tool-btn" title="Contains preview source. Only share with trusted people."
+                  onClick={() => externalPreview(preview,true)}>Copy link</button>
+                <small>Snapshot includes code · Run again after edits</small>
+              </div>
             )}
             {panel === "Preview" ? (
               <iframe

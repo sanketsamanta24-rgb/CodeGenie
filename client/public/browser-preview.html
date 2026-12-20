@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Browser preview · Code Genie</title>
+    <style>
+      body {
+        margin: 0;
+        background: #0d1117;
+        color: #fff;
+        font: 16px system-ui;
+      }
+      iframe {
+        display: block;
+        width: 100vw;
+        height: 100dvh;
+        border: none;
+        background: white;
+      }
+      p {
+        margin: 10vh auto;
+        max-width: 32em;
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <p id="status">Open a fresh preview from Code Lab.</p>
+    <script>
+      try {
+        const data = location.hash.slice(1);
+        if (!data || data.length > 1500000) throw Error();
+        const bytes = Uint8Array.from(atob(data), (c) => c.charCodeAt(0));
+        const frame = document.createElement("iframe");
+        frame.title = "Code preview";
+        frame.setAttribute("sandbox", "allow-scripts");
+        frame.referrerPolicy = "no-referrer";
+        frame.srcdoc = new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+        document.body.replaceChildren(frame);
+      } catch {
+        document.getElementById("status").textContent =
+          "Incomplete preview link. Copy it again from Code Lab.";
+      }
+    </script>
+  </body>
+</html>
