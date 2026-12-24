@@ -122,6 +122,7 @@ const sessionSchema = new mongoose.Schema({
 }, { versionKey: false });
 const Session = mongoose.models.CodeGenieSession ||
   mongoose.model("CodeGenieSession", sessionSchema);
+const fallbackSessions = new Map();
 
 function tokenId(token) {
   return createHash("sha256").update(token).digest("hex");
@@ -135,9 +136,18 @@ function publicUser(account) {
 }
 
 async function createSession(account,event="login") {
+  const token = randomBytes(32).toString("base64url");
+  if (mongoose.connection.readyState !== 1) {
+    fallbackSessions.set(tokenId(token), {
+      email: account.email,
+      name: account.name,
+      expiresAt: Date.now() + SESSION_LIFETIME,
+    });
+    void accountMail(account.email,event);
+    return {token, user: publicUser(account)};
+  }
   const accountId = account._id ?? (await Account.findOne({email:account.email}).select("_id").lean())?._id;
   if (!accountId) throw Object.assign(Error("Sign in again."), {status:401});
-  const token = randomBytes(32).toString("base64url");
   await Session.create({
     _id: tokenId(token),
     accountId,
@@ -219,6 +229,14 @@ export async function auth(body, register) {
 export async function getSession(req) {
   const token = bearerToken(req);
   if (token.length !== 43) return null;
+  if (mongoose.connection.readyState !== 1) {
+    const session = fallbackSessions.get(tokenId(token));
+    if (!session || session.expiresAt <= Date.now()) {
+      if (session) fallbackSessions.delete(tokenId(token));
+      return null;
+    }
+    return {name: session.name, email: session.email};
+  }
   const session = await Session.findOne({
     _id: tokenId(token),
     expiresAt: { $gt: new Date() },
@@ -230,7 +248,12 @@ export async function getSession(req) {
 
 export async function logout(req) {
   const token = bearerToken(req);
-  if (token.length === 43) await Session.deleteOne({ _id: tokenId(token) });
+  if (token.length !== 43) return;
+  if (mongoose.connection.readyState !== 1) {
+    fallbackSessions.delete(tokenId(token));
+    return;
+  }
+  await Session.deleteOne({ _id: tokenId(token) });
 }
 
 export async function authGoogle(identity) {

@@ -7,8 +7,6 @@ import {
   useRef as useWorkspaceRef,
 } from "react";
 import { api as workspaceApi } from "../services/api";
-import { makeZip as snapshotZip } from "../utils/zip";
-import { download as saveSnapshot } from "../utils/project";
 import { useMemo, useState } from "react";
 import "./Dashboard.css";
 import cglogo from "../assets/cglogo.png";
@@ -78,7 +76,6 @@ function Dashboard({
   const {
     repositories = [],
     pullRequests = [],
-    members = [],
     reviews = 0,
     comments = [],
     activity = [],
@@ -135,17 +132,6 @@ function Dashboard({
   } finally {
     repositoryPending.current = false;
   }
-
-    try {
-      const { files } = await workspaceApi("/workspace", {
-        action: "download",
-        name,
-        workspace: workspaceData,
-      });
-      saveSnapshot(name + ".zip", snapshotZip(files), "application/zip");
-    } catch (error) {
-      setMessage(error.message);
-    }
   }
   const [repoForm, setRepoForm] = useState({
     name: "",

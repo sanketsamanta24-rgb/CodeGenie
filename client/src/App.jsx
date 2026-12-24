@@ -16,6 +16,7 @@ import CodeLab from "./pages/CodeLab";
 import WorkspaceSetup from "./pages/WorkspaceSetup";
 import Dashboard from "./pages/Dashboard";
 import ThemeSwitcher from "./components/ThemeSwitcher";
+import PWAControls from "./components/PWAControls";
 
 import cglogo from "./assets/cglogo.png";
 
@@ -1194,6 +1195,7 @@ const appliedTheme =
 
       )}
 
+      <PWAControls />
     </div>
 
   );

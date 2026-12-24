@@ -1,0 +1,21 @@
+
+.pwa-install-card,.pwa-update-card{
+  position:fixed;right:22px;z-index:1000;display:flex;align-items:center;gap:11px;
+  width:min(390px,calc(100vw - 28px));padding:13px 14px;border:1px solid var(--border,#d0d7de);
+  border-radius:14px;background:var(--surface-solid,#fff);color:var(--text,#1f2328);
+  box-shadow:0 10px 35px rgba(0,0,0,.16);font-family:var(--font-ui,Inter,sans-serif);
+}
+.pwa-install-card{bottom:22px}
+.pwa-update-card{bottom:88px}
+.pwa-install-icon{width:36px;height:36px;flex:0 0 36px;display:grid;place-items:center;border-radius:10px;background:var(--primary-soft,#ddf4ff);color:var(--primary,#0969da)}
+.pwa-install-copy,.pwa-update-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.pwa-install-copy strong,.pwa-update-copy strong{font-size:13px}
+.pwa-install-copy span,.pwa-update-copy span{font-size:11px;line-height:1.4;color:var(--text-muted,#59636e)}
+.pwa-install-button,.pwa-update-button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 11px;border-radius:8px;background:var(--primary,#0969da);color:white;font-size:12px;font-weight:650;white-space:nowrap}
+.pwa-update-button{background:#16803d}
+.pwa-dismiss-button{display:grid;place-items:center;background:transparent;color:var(--text-muted,#59636e);padding:4px}
+.pwa-install-help{position:absolute;bottom:calc(100% + 9px);right:0;width:min(340px,calc(100vw - 28px));padding:13px 34px 13px 14px;background:var(--surface-solid,#fff);border:1px solid var(--border,#d0d7de);border-radius:11px;box-shadow:0 8px 24px rgba(0,0,0,.15);font-size:12px;line-height:1.6}
+.pwa-install-help button{position:absolute;right:8px;top:8px;background:transparent;color:inherit}
+.pwa-installed-label{position:fixed;right:22px;bottom:22px;z-index:900;display:flex;align-items:center;gap:7px;padding:8px 11px;border:1px solid var(--border,#d0d7de);border-radius:20px;background:var(--surface-solid,#fff);color:var(--text-secondary,#424a53);font-size:11px;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.pwa-live-dot{width:7px;height:7px;border-radius:50%;background:#1a7f37}
+@media(max-width:520px){.pwa-install-card,.pwa-update-card{right:10px;bottom:10px}.pwa-installed-label{right:10px;bottom:10px}}

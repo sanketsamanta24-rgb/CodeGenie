@@ -82,3 +82,33 @@ For Node frontend/backend projects open Terminal → Start Node terminal. Intern
 ## Checks
 
 Run `npm test` after setting a separate test-only Atlas URI in the `MONGODB_URI_TEST` environment variable. Database-backed integration tests are skipped when that variable is absent. Never use your production database for tests. Run `npm run build` to validate the client production bundle. Do not point tests or migration at a production database. External Google, GitHub and Gemini credentials are optional and are not configured by this project.
+
+
+## Code Genie PWA (Desktop installation and updates)
+
+The client is configured as a Progressive Web App (PWA).
+
+### Local testing
+1. Run `cd client`.
+2. Run `npm install` (if dependencies are not installed).
+3. Run `npm run build`.
+4. Run `npm run preview` and open the local preview URL in Chrome or Edge.
+5. Use the install icon in the browser address bar, or the **Get Code Genie for Desktop** card inside the site.
+
+Service workers require HTTPS in production. `localhost` is also allowed for local development. The Vite development server does not emit the production service worker; test PWA behavior using `npm run build` followed by `npm run preview`.
+
+### Deploying updates
+1. Make UI or feature changes in the existing React client (`client/src`).
+2. Run `npm run build` and verify the production preview.
+3. Deploy the updated client build to Vercel.
+4. The service worker precache list is generated from the build output, including the new hashed JavaScript and CSS files.
+5. When an installed app opens, it checks for a new service worker. While it remains open, it checks approximately once per hour.
+6. When a new worker is ready, the app shows **Code Genie update available**. The user should save work and press **Update now**. The new worker activates and the app reloads.
+
+### Important update behavior
+- The installed PWA uses the same React application as the website. Do not maintain a separate desktop UI.
+- New pages, styles and components included in the Vite build are included in the next PWA release automatically.
+- API requests are deliberately not cached; they continue to use the live backend.
+- A PWA cannot force an update to interrupt a user or guarantee an instant alert while the app is closed. This implementation detects updates when the app is open / checked by the browser and asks the user to apply them.
+- Native push notifications while the app is closed require a separate Web Push subscription flow, notification permission, VAPID keys and backend push service. That is not enabled by this client-only PWA setup.
+- Desktop installation availability depends on browser and operating system support. PWA installation does not create a Windows `.exe` installer.
